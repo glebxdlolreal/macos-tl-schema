@@ -4,7 +4,7 @@
 
 
 // This file is auto-generated from the Telegram for macOS binary
-// (TLS1 schema blob, build 283626)
+// (TLS1 schema blob, build 283627)
 // https://github.com/glebxdlolreal/macos-tl-schema
 
 
@@ -986,7 +986,7 @@ messages.searchResultsCalendar#147ee23c flags:# count:int min_date:int min_msg_i
 messages.searchResultsPositions#53b22baf count:int positions:Vector<SearchResultsPosition> = messages.SearchResultsPositions;
 messages.sentEncryptedFile#9493ff32 date:int file:EncryptedFile = messages.SentEncryptedMessage;
 messages.sentEncryptedMessage#560f8935 date:int = messages.SentEncryptedMessage;
-messages.sponsoredMessages#ffda656d flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;
+messages.sponsoredMessages#9aa4ce9f flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;
 messages.sponsoredMessagesEmpty#1839490f = messages.SponsoredMessages;
 messages.stickerSet#6e153f16 set:StickerSet packs:Vector<StickerPack> keywords:Vector<StickerKeyword> documents:Vector<Document> = messages.StickerSet;
 messages.stickerSetInstallResultArchive#35e410a8 sets:Vector<StickerSetCovered> = messages.StickerSetInstallResult;
@@ -1039,7 +1039,6 @@ pageBlockDocument#38fa3ba3 document_id:long caption:PageCaption = PageBlock;
 pageBlockEmbed#a8718dc5 flags:# url:flags.1?string html:flags.2?string poster_photo_id:flags.4?long w:flags.5?int h:flags.5?int caption:PageCaption = PageBlock;
 pageBlockEmbedPost#f259a80b url:string webpage_id:long author_photo_id:long author:string date:int blocks:Vector<PageBlock> caption:PageCaption = PageBlock;
 pageBlockFooter#48870999 text:RichText = PageBlock;
-pageBlockGroup#3382fa83 flags:# id:flags.0?string blocks:Vector<PageBlock> = PageBlock;
 pageBlockHeader#bfd064ec text:RichText = PageBlock;
 pageBlockHeading1#baff072f text:RichText = PageBlock;
 pageBlockHeading2#096b2aec text:RichText = PageBlock;
@@ -1745,6 +1744,8 @@ wallet.tonConnectPending#85c0f124 session:TonConnectSession requests:Vector<TonC
 wallet.tonConnectSessions#0e1f6896 sessions:Vector<TonConnectSession> = wallet.TonConnectSessions;
 wallet.transactions#4322d5a5 flags:# balance:long transactions:Vector<WalletTransaction> next_offset:flags.0?string chats:Vector<Chat> users:Vector<User> = wallet.Transactions;
 wallet.userAddresses#928e7b55 addresses:Vector<WalletUserAddress> users:Vector<User> = wallet.UserAddresses;
+wallet.walletStakingInfo#77f36bf3 flags:# apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;
+wallet.walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;
 walletOnchainGiftActionBuy#f932b52d = WalletOnchainGiftAction;
 walletOnchainGiftActionChangePrice#480a59bd flags:# old_price:flags.0?long new_price:long = WalletOnchainGiftAction;
 walletOnchainGiftActionDelist#9a082f8e = WalletOnchainGiftAction;
@@ -1754,6 +1755,9 @@ walletOnchainGiftActionOfferCreate#e50fd20e flags:# offer_address:string counter
 walletOnchainGiftActionOfferDecline#c5a854ec flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long = WalletOnchainGiftAction;
 walletOnchainGiftActionOfferExpire#da858ed0 flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long = WalletOnchainGiftAction;
 walletOwnershipProof#60bccb0d timestamp:int signature:bytes = WalletOwnershipProof;
+walletStakingActionDeposit#55b9ed3b = WalletStakingAction;
+walletStakingActionWithdraw#0f18bd73 = WalletStakingAction;
+walletStakingActionWithdrawPending#34e46ca8 = WalletStakingAction;
 walletState#95c5346b flags:# address:string public_key:bytes balance:long = WalletState;
 walletStateEmpty#9cb9b2ec flags:# = WalletState;
 walletTransaction#952dc143 flags:# id:string amount:long fee:long date:int peer:WalletTransactionPeer comment:flags.3?string tx_hash:flags.4?string nft:flags.7?wallet.NftItem = WalletTransaction;
@@ -1761,6 +1765,7 @@ walletTransactionPeerAddress#062cc1bc flags:# address:string domain:flags.0?stri
 walletTransactionPeerChannel#54e70c31 flags:# channel_id:long address:string domain:flags.0?string = WalletTransactionPeer;
 walletTransactionPeerOnchainGift#4af4aff8 action:WalletOnchainGiftAction = WalletTransactionPeer;
 walletTransactionPeerOnramp#e595186e flags:# address:string domain:flags.0?string provider_name:string = WalletTransactionPeer;
+walletTransactionPeerStaking#9f7783f7 action:WalletStakingAction = WalletTransactionPeer;
 walletTransactionPeerTelegramGift#f4729499 flags:# = WalletTransactionPeer;
 walletTransactionPeerUnsupported#728bed5a = WalletTransactionPeer;
 walletTransactionPeerUser#d4ea706d flags:# user_id:long address:string domain:flags.0?string = WalletTransactionPeer;
@@ -2120,6 +2125,7 @@ feed.dislikePost#4d70175c peer:InputPeer msg_id:int = Bool;
 feed.getFeed#7e76d7d3 flags:# filter_id:int offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages;
 feed.getForYou#33b8e5eb flags:# query:flags.0?string limit:int = feed.ForYouFeed;
 feed.getInterestCategories#ba7a1dba hash:long = feed.InterestCategories;
+feed.getSponsoredMessages#87af16d4 flags:# = messages.SponsoredMessages;
 feed.likePost#1b4b627e peer:InputPeer msg_id:int = Bool;
 feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;
 feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool;
@@ -2656,6 +2662,7 @@ wallet.getExistingWaltBalance#691f4360 = wallet.ExistingBalance;
 wallet.getGaslessInfo#742df0a1 = Updates;
 wallet.getNfts#8c12f3a4 offset:string limit:int = wallet.NftItems;
 wallet.getProofChallenge#2025e697 = wallet.ProofChallenge;
+wallet.getStakingInfo#a75d90fb = wallet.StakingInfo;
 wallet.getState#ab83b33a = WalletState;
 wallet.getTransactions#a8830a83 flags:# offset:string limit:int = wallet.Transactions;
 wallet.getTransactionsByIDs#811ceab6 id:Vector<string> = wallet.Transactions;
@@ -2664,6 +2671,7 @@ wallet.getUserAddresses#5275dfdd flags:# id:Vector<InputUser> addresses:Vector<s
 wallet.replaceWallet#d8c72eec flags:# wallet:InputWalletReplacement password:flags.0?InputCheckPasswordSRP = WalletState;
 wallet.sendTransfer#d9e5d9e2 flags:# data_normal:bytes data_gasless:flags.0?bytes user_id:InputUser random_id:long = Updates;
 wallet.setCardStickers#068509ac flags:# stickers:Vector<InputWalletCardSticker> bg_nft_address:flags.0?string = wallet.Card;
+wallet.stake#321d6b4f flags:# amount:long = wallet.StakingPrepared;
 wallet.tonConnectClaimRequest#66b57b41 flags:# session_id:long msg_id:int app_request_id:string challenge_answer:flags.0?bytes = Bool;
 wallet.tonConnectCloseSession#d63f61ce flags:# session_id:long body:flags.0?bytes = Bool;
 wallet.tonConnectCreateSession#cc931046 dapp_client_id:string manifest_url:string = TonConnectSession;
@@ -2673,5 +2681,6 @@ wallet.tonConnectNextEventId#775d7244 session_id:long = TonConnectNextEventId;
 wallet.tonConnectRegisterKey#338bcf1c session_id:long client_id:string = wallet.TonConnectChallenge;
 wallet.tonConnectSubmitConnectResult#c2c00779 flags:# session_id:long challenge_answer:bytes body:bytes trace_id:flags.1?string = Bool;
 wallet.tonConnectSubmitResponse#fac67d3c flags:# session_id:long msg_id:int body:bytes trace_id:flags.0?string = Bool;
+wallet.unstake#f46f432c flags:# amount:long = wallet.StakingPrepared;
 
-// LAYER 235
+// LAYER 236
