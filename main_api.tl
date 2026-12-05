@@ -4,7 +4,7 @@
 
 
 // This file is auto-generated from the Telegram for macOS binary
-// (TLS1 schema blob, build 283681)
+// (TLS1 schema blob, build 283682)
 // https://github.com/glebxdlolreal/macos-tl-schema
 
 
@@ -47,6 +47,8 @@ account.savedRingtoneConverted#1f307eb7 document:Document = account.SavedRington
 account.savedRingtones#c1e92cc5 hash:long ringtones:Vector<Document> = account.SavedRingtones;
 account.savedRingtonesNotModified#fbf6e8b1 = account.SavedRingtones;
 account.sentEmailCode#811f854f email_pattern:string length:int = account.SentEmailCode;
+account.simBindChallenge#7a0a14f5 token:string expires:int numbers:Vector<string> = account.SimBindChallenge;
+account.simBindState#0ea80490 flags:# until_date:flags.3?int = account.SimBindState;
 account.takeout#4dba4501 id:long = account.Takeout;
 account.themes#9a3d8c6d hash:long themes:Vector<Theme> = account.Themes;
 account.themesNotModified#f41eb622 = account.Themes;
@@ -380,9 +382,11 @@ exportedMessageLink#5dab1af4 link:string html:string = ExportedMessageLink;
 exportedNoPaidMessagesToken#695dd042 flags:# token:string url:string expires:flags.0?int = ExportedNoPaidMessagesToken;
 exportedStoryLink#3fc9053b link:string = ExportedStoryLink;
 factCheck#b89bfccf flags:# country:flags.1?string text:flags.1?TextWithEntities hash:long = FactCheck;
-feed.feedMessages#dcf754b9 flags:# max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages;
-feed.feedMessagesNotModified#db1a3503 = feed.FeedMessages;
+feed.feedMessages#b5704d14 flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages;
+feed.feedMessagesNotModified#c7a196e2 settings:FeedSettings = feed.FeedMessages;
 feed.forYouFeed#bea16ebd flags:# items:Vector<FeedItem> chats:Vector<Chat> users:Vector<User> recommendation_id:flags.0?long = feed.ForYouFeed;
+feed.hiddenChannel#b1e5b0c4 peer:Peer hidden_at:int = feed.HiddenChannel;
+feed.hiddenChannels#0a5c48fa count:int items:Vector<feed.HiddenChannel> chats:Vector<Chat> users:Vector<User> next_offset:string = feed.HiddenChannels;
 feed.interestCategories#ecb62fa0 categories:Vector<feed.InterestCategory> selected:Vector<int> = feed.InterestCategories;
 feed.interestCategoriesNotModified#79cf2195 = feed.InterestCategories;
 feed.interestCategory#6c4666e3 flags:# id:int title:string emoji:flags.0?string emoji_document_id:flags.1?long = feed.InterestCategory;
@@ -390,6 +394,8 @@ feedItemInterestCategories#6be7187b = FeedItem;
 feedItemMessage#7e73b3a5 message:Message = FeedItem;
 feedItemMessageGroup#652f4c71 messages:Vector<Message> = FeedItem;
 feedPosition#5059dc73 date:int peer:Peer id:int = FeedPosition;
+feedSettings#721251fe flags:# filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string> = FeedSettings;
+feedSourcesSettings#13e71cbc flags:# filter_ids:flags.1?Vector<int> = FeedSourcesSettings;
 fileHash#f39b035c offset:long limit:int hash:bytes = FileHash;
 folder#ff544e65 flags:# id:int title:string photo:flags.3?ChatPhoto = Folder;
 folderPeer#e9baa668 peer:Peer folder_id:int = FolderPeer;
@@ -522,6 +528,8 @@ inputEncryptedFileEmpty#1837c364 = InputEncryptedFile;
 inputEncryptedFileLocation#f5235d55 id:long access_hash:long = InputFileLocation;
 inputEncryptedFileUploaded#64bd0306 id:long parts:int md5_checksum:string key_fingerprint:int = InputEncryptedFile;
 inputFeedEvent#6f89170e peer:InputPeer msg_id:int action:string surface:string flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string kind:flags.3?string duration_ms:flags.4?int event_time:flags.5?int random_id:flags.6?long = InputFeedEvent;
+inputFeedPost#86083459 peer:InputPeer msg_id:int = InputFeedPost;
+inputFeedPostText#ebbccfce text:TextWithEntities = InputFeedPost;
 inputFile#f52ff27f id:long parts:int name:string md5_checksum:string = InputFile;
 inputFileBig#fa4f0bb5 id:long parts:int name:string = InputFile;
 inputFileLocation#dfdaabe1 volume_id:long local_id:int secret:long file_reference:bytes = InputFileLocation;
@@ -687,6 +695,9 @@ inputSecureFileUploaded#3334b0f0 id:long parts:int md5_checksum:string file_hash
 inputSecureValue#db21d0a7 flags:# type:SecureValueType data:flags.0?SecureData front_side:flags.1?InputSecureFile reverse_side:flags.2?InputSecureFile selfie:flags.3?InputSecureFile translation:flags.6?Vector<InputSecureFile> files:flags.4?Vector<InputSecureFile> plain_data:flags.5?SecurePlainData = InputSecureValue;
 inputSendMessageRichMessageDraftAction#a937c7be flags:# random_id:long rich_message:InputRichMessage = SendMessageAction;
 inputShareThemeGift#3fb92b5b stargift:InputSavedStarGift = ShareTheme;
+inputSimBindDiagnosticEvent#ca57b6f6 flags:# event_id:string correlation_id:flags.14?string trigger:string network:string client_date:int subscriptions:flags.0?Vector<InputSimBindDiagnosticSubscription> active_subscription_count:flags.1?int background_seconds:flags.2?int check_duration_ms:flags.3?int reason:flags.4?string ui_event:flags.5?string local_bound_subscription_id:flags.6?int code_entry:flags.7?string retriever_result:flags.8?string retriever_error:flags.15?string cached_state_age_seconds:flags.9?int last_server_outcome:flags.10?string sim:flags.13?InputSimInfo = InputSimBindDiagnosticEvent;
+inputSimBindDiagnosticSubscription#24ece61c flags:# subscription_id:int slot_index:flags.0?int sim_state:flags.1?int home_mcc_mnc:flags.2?string = InputSimBindDiagnosticSubscription;
+inputSimInfo#aa73cfff flags:# subscription_id:flags.0?int carrier:flags.2?string ios_token:flags.3?string = InputSimInfo;
 inputSingleMedia#1cc6e91f flags:# media:InputMedia random_id:long message:string entities:flags.0?Vector<MessageEntity> = InputSingleMedia;
 inputStarGiftAuction#02e16c98 gift_id:long = InputStarGiftAuction;
 inputStarGiftAuctionSlug#7ab58308 slug:string = InputStarGiftAuction;
@@ -986,7 +997,7 @@ messages.searchResultsCalendar#147ee23c flags:# count:int min_date:int min_msg_i
 messages.searchResultsPositions#53b22baf count:int positions:Vector<SearchResultsPosition> = messages.SearchResultsPositions;
 messages.sentEncryptedFile#9493ff32 date:int file:EncryptedFile = messages.SentEncryptedMessage;
 messages.sentEncryptedMessage#560f8935 date:int = messages.SentEncryptedMessage;
-messages.sponsoredMessages#ffda656d flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;
+messages.sponsoredMessages#9aa4ce9f flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;
 messages.sponsoredMessagesEmpty#1839490f = messages.SponsoredMessages;
 messages.stickerSet#6e153f16 set:StickerSet packs:Vector<StickerPack> keywords:Vector<StickerKeyword> documents:Vector<Document> = messages.StickerSet;
 messages.stickerSetInstallResultArchive#35e410a8 sets:Vector<StickerSetCovered> = messages.StickerSetInstallResult;
@@ -1578,6 +1589,7 @@ updateEncryption#b4a2e88d chat:EncryptedChat date:int = Update;
 updateEphemeralBotCallbackQuery#7c1079d6 flags:# query_id:long user_id:long peer:flags.0?Peer msg_id:int data:bytes chat_instance:flags.1?long message:EphemeralMessage = Update;
 updateFavedStickers#e511996d = Update;
 updateFolderPeers#19360dc0 folder_peers:Vector<FolderPeer> pts:int pts_count:int = Update;
+updateForYouSettings#b61725ae settings:FeedSettings = Update;
 updateGeoLiveViewed#871fb939 peer:Peer msg_id:int = Update;
 updateGroupCall#9d2216e0 flags:# peer:flags.1?Peer call:GroupCall = Update;
 updateGroupCallChainBlocks#a477288f call:InputGroupCall sub_chain_id:int blocks:Vector<bytes> next_offset:int = Update;
@@ -1658,6 +1670,7 @@ updateShort#78d4dec1 update:Update date:int = Updates;
 updateShortChatMessage#4d6deea5 flags:# id:int from_id:long chat_id:long message:string pts:int pts_count:int date:int fwd_from:flags.2?MessageFwdHeader via_bot_id:flags.11?long reply_to:flags.3?MessageReplyHeader entities:flags.7?Vector<MessageEntity> ttl_period:flags.25?int = Updates;
 updateShortMessage#313bc7f8 flags:# id:int user_id:long message:string pts:int pts_count:int date:int fwd_from:flags.2?MessageFwdHeader via_bot_id:flags.11?long reply_to:flags.3?MessageReplyHeader entities:flags.7?Vector<MessageEntity> ttl_period:flags.25?int = Updates;
 updateShortSentMessage#9015e101 flags:# id:int pts:int pts_count:int date:int media:flags.9?MessageMedia entities:flags.7?Vector<MessageEntity> ttl_period:flags.25?int = Updates;
+updateSimBindState#c5adbac5 state:account.SimBindState = Update;
 updateSmsJob#f16269d4 job_id:string = Update;
 updateStarGiftAuctionState#48e246c2 gift_id:long state:StarGiftAuctionState = Update;
 updateStarGiftAuctionUserState#dc58f31e gift_id:long user_state:StarGiftAuctionUserState = Update;
@@ -1745,6 +1758,8 @@ wallet.tonConnectPending#85c0f124 session:TonConnectSession requests:Vector<TonC
 wallet.tonConnectSessions#0e1f6896 sessions:Vector<TonConnectSession> = wallet.TonConnectSessions;
 wallet.transactions#4322d5a5 flags:# balance:long transactions:Vector<WalletTransaction> next_offset:flags.0?string chats:Vector<Chat> users:Vector<User> = wallet.Transactions;
 wallet.userAddresses#928e7b55 addresses:Vector<WalletUserAddress> users:Vector<User> = wallet.UserAddresses;
+wallet.walletStakingInfo#77f36bf3 flags:# apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;
+wallet.walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;
 walletOnchainGiftActionBuy#f932b52d = WalletOnchainGiftAction;
 walletOnchainGiftActionChangePrice#480a59bd flags:# old_price:flags.0?long new_price:long = WalletOnchainGiftAction;
 walletOnchainGiftActionDelist#9a082f8e = WalletOnchainGiftAction;
@@ -1754,6 +1769,9 @@ walletOnchainGiftActionOfferCreate#e50fd20e flags:# offer_address:string counter
 walletOnchainGiftActionOfferDecline#c5a854ec flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long = WalletOnchainGiftAction;
 walletOnchainGiftActionOfferExpire#da858ed0 flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long = WalletOnchainGiftAction;
 walletOwnershipProof#60bccb0d timestamp:int signature:bytes = WalletOwnershipProof;
+walletStakingActionDeposit#55b9ed3b = WalletStakingAction;
+walletStakingActionWithdraw#0f18bd73 = WalletStakingAction;
+walletStakingActionWithdrawPending#34e46ca8 = WalletStakingAction;
 walletState#95c5346b flags:# address:string public_key:bytes balance:long = WalletState;
 walletStateEmpty#9cb9b2ec flags:# = WalletState;
 walletTransaction#952dc143 flags:# id:string amount:long fee:long date:int peer:WalletTransactionPeer comment:flags.3?string tx_hash:flags.4?string nft:flags.7?wallet.NftItem = WalletTransaction;
@@ -1761,6 +1779,7 @@ walletTransactionPeerAddress#062cc1bc flags:# address:string domain:flags.0?stri
 walletTransactionPeerChannel#54e70c31 flags:# channel_id:long address:string domain:flags.0?string = WalletTransactionPeer;
 walletTransactionPeerOnchainGift#4af4aff8 action:WalletOnchainGiftAction = WalletTransactionPeer;
 walletTransactionPeerOnramp#e595186e flags:# address:string domain:flags.0?string provider_name:string = WalletTransactionPeer;
+walletTransactionPeerStaking#9f7783f7 action:WalletStakingAction = WalletTransactionPeer;
 walletTransactionPeerTelegramGift#f4729499 flags:# = WalletTransactionPeer;
 walletTransactionPeerUnsupported#728bed5a = WalletTransactionPeer;
 walletTransactionPeerUser#d4ea706d flags:# user_id:long address:string domain:flags.0?string = WalletTransactionPeer;
@@ -1797,6 +1816,8 @@ account.clearRecentEmojiStatuses#18201aae = Bool;
 account.confirmBotConnection#67ed1f68 bot_id:InputUser = Bool;
 account.confirmPasswordEmail#8fdf1920 code:string = Bool;
 account.confirmPhone#5f2178c3 phone_code_hash:string phone_code:string = Bool;
+account.confirmSimBind#6dbb3e3e flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo = Updates;
+account.confirmSimBindOutbound#f5e5a683 token:string = Updates;
 account.createBusinessChatLink#8851e68e link:InputBusinessChatLink = BusinessChatLink;
 account.createTheme#652e4400 flags:# slug:string title:string document:flags.2?InputDocument settings:flags.3?Vector<InputThemeSettings> = Theme;
 account.declinePasswordReset#4c9409f6 = Bool;
@@ -1842,6 +1863,7 @@ account.getRecentEmojiStatuses#0f578105 hash:long = account.EmojiStatuses;
 account.getSavedMusicIds#e09d5faf hash:long = account.SavedMusicIds;
 account.getSavedRingtones#e1902288 hash:long = account.SavedRingtones;
 account.getSecureValue#73665bc2 types:Vector<SecureValueType> = Vector<SecureValue>;
+account.getSimBindState#4e8a6aad = Updates;
 account.getTheme#3a5869ec format:string theme:InputTheme = Theme;
 account.getThemes#7206e458 format:string hash:long = account.Themes;
 account.getTmpPassword#449e0b51 password:InputCheckPasswordSRP period:int = account.TmpPassword;
@@ -1860,6 +1882,10 @@ account.registerPasskey#55b41fd6 credential:InputPasskeyCredential = Passkey;
 account.reorderUsernames#ef500eab order:Vector<string> = Bool;
 account.reportPeer#c5ba3d86 peer:InputPeer reason:ReportReason message:string = Bool;
 account.reportProfilePhoto#fa8cc6f5 peer:InputPeer photo_id:InputPhoto reason:ReportReason message:string = Bool;
+account.reportSimBindDiagnostics#012573e2 events:Vector<InputSimBindDiagnosticEvent> = Updates;
+account.reportSimState#03e968b8 flags:# sim:flags.2?InputSimInfo = Updates;
+account.requestSimBind#8fc93f87 settings:CodeSettings = auth.SentCode;
+account.requestSimBindOutbound#e4c9dede = account.SimBindChallenge;
 account.resendPasswordEmail#7a7f2a15 = Bool;
 account.resetAuthorization#df77f3bc hash:long = Bool;
 account.resetNotifySettings#db7e1747 = Bool;
@@ -2117,12 +2143,19 @@ ephemeral.getWelcomeMessages#db9ac18d peer:InputPeer hash:long = ephemeral.Welco
 ephemeral.reportMessage#8704f2bf peer:InputPeer id:int option:bytes message:string = ReportResult;
 ephemeral.sendMessage#ba8d5f35 flags:# peer:flags.8?InputPeer receiver_id:InputUser query_id:flags.0?long message:string entities:flags.1?Vector<MessageEntity> media:flags.2?InputMedia reply_markup:flags.3?ReplyMarkup rich_message:flags.4?InputRichMessage random_id:long reply_to:flags.5?InputReplyTo = Updates;
 feed.dislikePost#4d70175c peer:InputPeer msg_id:int = Bool;
-feed.getFeed#7e76d7d3 flags:# filter_id:int offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages;
+feed.getFeed#9be28f71 flags:# filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages;
 feed.getForYou#33b8e5eb flags:# query:flags.0?string limit:int = feed.ForYouFeed;
+feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels;
 feed.getInterestCategories#ba7a1dba hash:long = feed.InterestCategories;
+feed.getSettings#c840bdc7 = FeedSettings;
+feed.getSponsoredMessages#87af16d4 flags:# = messages.SponsoredMessages;
 feed.likePost#1b4b627e peer:InputPeer msg_id:int = Bool;
 feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;
+feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool;
+feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings;
 feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool;
+feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings;
+feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText;
 folders.editPeerFolders#6847d0ab folder_peers:Vector<InputFolderPeer> = Updates;
 fragment.getCollectibleInfo#be1e85ba collectible:InputCollectible = fragment.CollectibleInfo;
 help.acceptTermsOfService#ee72f79a id:DataJSON = Bool;
@@ -2656,6 +2689,7 @@ wallet.getExistingWaltBalance#691f4360 = wallet.ExistingBalance;
 wallet.getGaslessInfo#742df0a1 = Updates;
 wallet.getNfts#8c12f3a4 offset:string limit:int = wallet.NftItems;
 wallet.getProofChallenge#2025e697 = wallet.ProofChallenge;
+wallet.getStakingInfo#a75d90fb = wallet.StakingInfo;
 wallet.getState#ab83b33a = WalletState;
 wallet.getTransactions#a8830a83 flags:# offset:string limit:int = wallet.Transactions;
 wallet.getTransactionsByIDs#811ceab6 id:Vector<string> = wallet.Transactions;
@@ -2664,6 +2698,7 @@ wallet.getUserAddresses#5275dfdd flags:# id:Vector<InputUser> addresses:Vector<s
 wallet.replaceWallet#d8c72eec flags:# wallet:InputWalletReplacement password:flags.0?InputCheckPasswordSRP = WalletState;
 wallet.sendTransfer#d9e5d9e2 flags:# data_normal:bytes data_gasless:flags.0?bytes user_id:InputUser random_id:long = Updates;
 wallet.setCardStickers#068509ac flags:# stickers:Vector<InputWalletCardSticker> bg_nft_address:flags.0?string = wallet.Card;
+wallet.stake#321d6b4f flags:# amount:long = wallet.StakingPrepared;
 wallet.tonConnectClaimRequest#66b57b41 flags:# session_id:long msg_id:int app_request_id:string challenge_answer:flags.0?bytes = Bool;
 wallet.tonConnectCloseSession#d63f61ce flags:# session_id:long body:flags.0?bytes = Bool;
 wallet.tonConnectCreateSession#cc931046 dapp_client_id:string manifest_url:string = TonConnectSession;
@@ -2673,5 +2708,6 @@ wallet.tonConnectNextEventId#775d7244 session_id:long = TonConnectNextEventId;
 wallet.tonConnectRegisterKey#338bcf1c session_id:long client_id:string = wallet.TonConnectChallenge;
 wallet.tonConnectSubmitConnectResult#c2c00779 flags:# session_id:long challenge_answer:bytes body:bytes trace_id:flags.1?string = Bool;
 wallet.tonConnectSubmitResponse#fac67d3c flags:# session_id:long msg_id:int body:bytes trace_id:flags.0?string = Bool;
+wallet.unstake#f46f432c flags:# amount:long = wallet.StakingPrepared;
 
-// LAYER 235
+// LAYER 237
