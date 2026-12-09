@@ -4,7 +4,7 @@
 
 
 // This file is auto-generated from the Telegram for macOS binary
-// (TLS1 schema blob, build 283720)
+// (TLS1 schema blob, build 283723)
 // https://github.com/glebxdlolreal/macos-tl-schema
 
 
@@ -59,13 +59,6 @@ account.webAuthorizations#ed56c9fc authorizations:Vector<WebAuthorization> users
 account.webBrowserSettings#79eb8cb3 flags:# external_exceptions:Vector<WebDomainException> inapp_exceptions:Vector<WebDomainException> hash:long = account.WebBrowserSettings;
 account.webBrowserSettingsNotModified#c31c8f4e = account.WebBrowserSettings;
 accountDaysTTL#b8d0afdf days:int = AccountDaysTTL;
-agent.agentModel#d5d43c2a flags:# id:string name:string description:flags.0?string icon_emoji_id:flags.1?long = agent.Model;
-agent.agentProvider#47327c87 flags:# id:string title:string vendor:string key_url:string icon_emoji_id:flags.1?long = agent.Provider;
-agent.models#32d50b38 flags:# models:Vector<agent.Model> next_offset:flags.0?string = agent.Models;
-agent.providerKey#784d7e10 provider:string key_last4:string date_connected:int = agent.ProviderKey;
-agent.providers#872297f2 hash:long providers:Vector<agent.Provider> = agent.Providers;
-agent.providersNotModified#43f756ad = agent.Providers;
-agent.settings#41ff3dd7 flags:# keys:Vector<agent.ProviderKey> active_provider:flags.0?string model:flags.1?string model_name:flags.2?string effort:flags.3?string = agent.Settings;
 aiComposeTone#cff63ea9 flags:# id:long access_hash:long slug:string title:string emoji_id:flags.1?long prompt:flags.4?string installs_count:flags.2?int author_id:flags.3?long example_english:flags.5?AiComposeToneExample = AiComposeTone;
 aiComposeToneDefault#9bad6414 tone:string emoji_id:long title:string = AiComposeTone;
 aiComposeToneExample#f1d628ec from:TextWithEntities to:TextWithEntities = AiComposeToneExample;
@@ -775,7 +768,6 @@ langPackLanguage#eeca5ce3 flags:# name:string native_name:string lang_code:strin
 langPackString#cad181f6 key:string value:string = LangPackString;
 langPackStringDeleted#2979eeb2 key:string = LangPackString;
 langPackStringPluralized#6c47ac9f flags:# key:string zero_value:flags.0?string one_value:flags.1?string two_value:flags.2?string few_value:flags.3?string many_value:flags.4?string other_value:string = LangPackString;
-mapIndex#5d6f1e18 index:Document style:Document glyphs:Document = MapIndex;
 maskCoords#aed6dbb2 n:int x:double y:double zoom:double = MaskCoords;
 mediaAreaChannelPost#770416af coordinates:MediaAreaCoordinates channel_id:long msg_id:int = MediaArea;
 mediaAreaCoordinates#cfc9e002 flags:# x:double y:double w:double h:double rotation:double radius:flags.0?double = MediaAreaCoordinates;
@@ -1013,7 +1005,7 @@ messages.stickerSetInstallResultSuccess#38641628 = messages.StickerSetInstallRes
 messages.stickerSetNotModified#d3f924eb = messages.StickerSet;
 messages.stickers#30a6ec7e hash:long stickers:Vector<Document> = messages.Stickers;
 messages.stickersNotModified#f1749a22 = messages.Stickers;
-messages.transcribedAudio#1f38da69 flags:# transcription_id:long text:string trial_remains_num:flags.1?int trial_remains_until_date:flags.1?int timestamps:flags.2?Vector<TranscriptionTimestamp> = messages.TranscribedAudio;
+messages.transcribedAudio#cfb9d957 flags:# transcription_id:long text:string trial_remains_num:flags.1?int trial_remains_until_date:flags.1?int = messages.TranscribedAudio;
 messages.translateResult#33db32f8 result:Vector<TextWithEntities> = messages.TranslatedText;
 messages.translatedRichMessage#4203998f result:Vector<RichMessage> = messages.TranslatedRichMessage;
 messages.votesList#4899484e flags:# count:int votes:Vector<MessagePeerVote> chats:Vector<Chat> users:Vector<User> next_offset:flags.0?string = messages.VotesList;
@@ -1058,7 +1050,6 @@ pageBlockDocument#38fa3ba3 document_id:long caption:PageCaption = PageBlock;
 pageBlockEmbed#a8718dc5 flags:# url:flags.1?string html:flags.2?string poster_photo_id:flags.4?long w:flags.5?int h:flags.5?int caption:PageCaption = PageBlock;
 pageBlockEmbedPost#f259a80b url:string webpage_id:long author_photo_id:long author:string date:int blocks:Vector<PageBlock> caption:PageCaption = PageBlock;
 pageBlockFooter#48870999 text:RichText = PageBlock;
-pageBlockGroup#3382fa83 flags:# id:flags.0?string blocks:Vector<PageBlock> = PageBlock;
 pageBlockHeader#bfd064ec text:RichText = PageBlock;
 pageBlockHeading1#baff072f text:RichText = PageBlock;
 pageBlockHeading2#096b2aec text:RichText = PageBlock;
@@ -1521,8 +1512,6 @@ topPeerCategoryGroups#bd17a14a = TopPeerCategory;
 topPeerCategoryPeers#fb834291 category:TopPeerCategory count:int peers:Vector<TopPeer> = TopPeerCategoryPeers;
 topPeerCategoryPhoneCalls#1e76a78c = TopPeerCategory;
 transcriptionModel#00c16f15 document:Document languages:Vector<string> version:int = TranscriptionModel;
-transcriptionTimestamp#0c1032f2 offset:int time_ms:int = TranscriptionTimestamp;
-updateAgentSettings#ba97db77 settings:agent.Settings = Update;
 updateAiComposeTones#8c0f91fb = Update;
 updateAttachMenuBots#17b7a20b = Update;
 updateAutoSaveSettings#ec05b097 = Update;
@@ -1559,7 +1548,7 @@ updateChannelMessageForwards#d29a27f4 channel_id:long id:int forwards:int = Upda
 updateChannelMessageViews#f226ac08 channel_id:long id:int views:int = Update;
 updateChannelParticipant#985d3abb flags:# channel_id:long date:int actor_id:long user_id:long prev_participant:flags.0?ChannelParticipant new_participant:flags.1?ChannelParticipant invite:flags.2?ExportedChatInvite qts:int = Update;
 updateChannelReadMessagesContents#25f324f7 flags:# channel_id:long top_msg_id:flags.0?int saved_peer_id:flags.1?Peer messages:Vector<int> = Update;
-updateChannelTooLong#97926e24 flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int last_message:flags.2?Message = Update;
+updateChannelTooLong#0f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update;
 updateChannelUserTyping#8c88c923 flags:# channel_id:long top_msg_id:flags.0?int from_id:Peer action:SendMessageAction = Update;
 updateChannelViewForumAsMessages#07b68920 channel_id:long enabled:Bool = Update;
 updateChannelWebPage#2f2ba99f channel_id:long webpage:WebPage pts:int pts_count:int = Update;
@@ -1693,8 +1682,8 @@ updateStoriesStealthMode#2c084dc1 stealth_mode:StoriesStealthMode = Update;
 updateStory#75b3b798 peer:Peer story:StoryItem = Update;
 updateStoryID#1bf335b9 id:int random_id:long = Update;
 updateTheme#8216fba3 theme:Theme = Update;
-updateTranscribedAudio#efbae50e flags:# peer:Peer msg_id:int transcription_id:long text:string timestamps:flags.1?Vector<TranscriptionTimestamp> = Update;
-updateTranscribedAudioFile#c989bb31 flags:# transcription_id:long text:string timestamps:flags.1?Vector<TranscriptionTimestamp> = Update;
+updateTranscribedAudio#0084cd5a flags:# peer:Peer msg_id:int transcription_id:long text:string = Update;
+updateTranscribedAudioFile#734c2e7b flags:# transcription_id:long text:string = Update;
 updateUser#20529438 user_id:long = Update;
 updateUserEmojiStatus#28373599 user_id:long emoji_status:EmojiStatus = Update;
 updateUserName#a7848924 user_id:long first_name:string last_name:string usernames:Vector<Username> = Update;
@@ -1768,7 +1757,7 @@ wallet.tonConnectPending#85c0f124 session:TonConnectSession requests:Vector<TonC
 wallet.tonConnectSessions#0e1f6896 sessions:Vector<TonConnectSession> = wallet.TonConnectSessions;
 wallet.transactions#4322d5a5 flags:# balance:long transactions:Vector<WalletTransaction> next_offset:flags.0?string chats:Vector<Chat> users:Vector<User> = wallet.Transactions;
 wallet.userAddresses#928e7b55 addresses:Vector<WalletUserAddress> users:Vector<User> = wallet.UserAddresses;
-wallet.walletStakingInfo#d90a0d4a flags:# apr:double staked:long available:long pending_ton:long round_closes_at:int daily_profit:flags.2?long monthly_profit:flags.3?long earned_total:flags.4?long = wallet.StakingInfo;
+wallet.walletStakingInfo#77f36bf3 flags:# apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;
 wallet.walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;
 walletOnchainGiftActionBuy#f932b52d = WalletOnchainGiftAction;
 walletOnchainGiftActionChangePrice#480a59bd flags:# old_price:flags.0?long new_price:long = WalletOnchainGiftAction;
@@ -1952,14 +1941,6 @@ account.uploadTheme#1c3db333 flags:# file:InputFile thumb:flags.0?InputFile file
 account.uploadWallPaper#e39a8f03 flags:# file:InputFile mime_type:string settings:WallPaperSettings = WallPaper;
 account.verifyEmail#032da4cf purpose:EmailVerifyPurpose verification:EmailVerification = account.EmailVerified;
 account.verifyPhone#4dd3a7f6 phone_number:string phone_code_hash:string phone_code:string = Bool;
-agent.connect#ff2471ec provider:string key:string = agent.Settings;
-agent.disconnect#9abcf719 provider:string = agent.Settings;
-agent.getModels#e8d52912 flags:# provider:string query:flags.0?string offset:flags.1?string limit:int = agent.Models;
-agent.getProviders#ce0e7413 hash:long = agent.Providers;
-agent.getSettings#fb0f9757 = agent.Settings;
-agent.setActiveProvider#bcb25188 provider:string = agent.Settings;
-agent.setEffort#78f1d2c7 effort:string = agent.Settings;
-agent.setModel#217e5447 model:string = agent.Settings;
 aicompose.createTone#4aa83913 flags:# emoji_id:long title:string prompt:string = AiComposeTone;
 aicompose.deleteTone#dd39316a tone:InputAiComposeTone = Bool;
 aicompose.getTone#b2e8ba03 tone:InputAiComposeTone = aicompose.Tones;
@@ -2170,7 +2151,6 @@ feed.getSponsoredMessages#87af16d4 flags:# = messages.SponsoredMessages;
 feed.likePost#1b4b627e peer:InputPeer msg_id:int = Bool;
 feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;
 feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool;
-feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings;
 feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings;
 feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool;
 feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings;
@@ -2312,8 +2292,6 @@ messages.getGameHighScores#e822649d peer:InputPeer id:int user_id:InputUser = me
 messages.getHistory#4423e6c5 peer:InputPeer offset_id:int offset_date:int add_offset:int limit:int max_id:int min_id:int hash:long = messages.Messages;
 messages.getInlineBotResults#514e999d flags:# bot:InputUser peer:InputPeer geo_point:flags.0?InputGeoPoint query:string offset:string = messages.BotResults;
 messages.getInlineGameHighScores#0f635e1b id:InputBotInlineMessageID user_id:InputUser = messages.HighScores;
-messages.getMapIndex#b6a54610 version:int = MapIndex;
-messages.getMapPacks#e05bab8a version:int roots:Vector<long> = Vector<Document>;
 messages.getMaskStickers#640f82b8 hash:long = messages.AllStickers;
 messages.getMessageEditData#fda68d36 peer:InputPeer id:int = messages.MessageEditData;
 messages.getMessageReactionsList#461b3f48 flags:# peer:InputPeer id:int reaction:flags.0?Reaction offset:flags.1?string limit:int = messages.MessageReactionsList;
@@ -2731,4 +2709,4 @@ wallet.tonConnectSubmitConnectResult#c2c00779 flags:# session_id:long challenge_
 wallet.tonConnectSubmitResponse#fac67d3c flags:# session_id:long msg_id:int body:bytes trace_id:flags.0?string = Bool;
 wallet.unstake#f46f432c flags:# amount:long = wallet.StakingPrepared;
 
-// LAYER 238
+// LAYER 237
