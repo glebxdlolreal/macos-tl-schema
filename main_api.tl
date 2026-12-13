@@ -4,7 +4,7 @@
 
 
 // This file is auto-generated from the Telegram for macOS binary
-// (TLS1 schema blob, build 283769)
+// (TLS1 schema blob, build 283771)
 // https://github.com/glebxdlolreal/macos-tl-schema
 
 
